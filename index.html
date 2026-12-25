@@ -4,70 +4,76 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DGNGames</title>
-<style>
-  :root { --bg: #f5f3ff; --fg: #2f2a4a; --muted: #5e587e; --accent: #4f6cf7; --card: #ffffff; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #17142b; --fg: #ece9ff; --muted: #b3acd8; --accent: #8ea0ff; --card: #221e3d; } }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 640px; margin: 0 auto; padding: 40px 20px 64px; }
-  h1 { font-size: 1.8rem; margin: 0 0 4px; }
-  .muted { color: var(--muted); }
-  a { color: var(--accent); }
-  .game { display: flex; gap: 16px; align-items: center; background: var(--card); border-radius: 16px; padding: 16px; margin-top: 24px; }
-  .game img { width: 96px; height: auto; flex: none; }
-  .game h2 { font-size: 1.15rem; margin: 0; }
-  .game p { margin: 4px 0 0; }
-  .game img.badge { width: 160px; display: block; }
-  .game img.icon { border-radius: 22%; }
-  .game img.apple { width: 141px; display: block; margin: 8px 0; }
-  .soon { display: inline-block; padding: 6px 14px; border-radius: 10px; font-weight: 600; border: 2px solid var(--muted); color: var(--muted); }
-</style>
+<meta name="description" content="Pixel Parade, Off the Margin, Not That Button ve Don't Turn Around: Puf's Night. Küçük, komik, tuzaklı mobil oyunlar. Small, funny, tricky mobile games.">
+<meta property="og:title" content="DGNGames">
+<meta property="og:description" content="Küçük, komik, tuzaklı mobil oyunlar. Small, funny, tricky mobile games.">
+<meta property="og:image" content="https://byosmandogan.github.io/games/dont-turn-around.png">
+<meta name="theme-color" content="#2b1145">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Outfit-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="home.css">
+<script>
+  // one language at a time once scripts run; without them both are shown
+  try { document.documentElement.className = (localStorage.getItem("dgn-lang") || (navigator.language || "tr").slice(0, 2)) === "tr" ? "js only-tr" : "js only-en"; } catch (e) { document.documentElement.className = "js only-tr"; }
+</script>
 </head>
 <body>
-<main>
-<h1>DGNGames</h1>
-<p class="muted">Mobil oyunlar / Mobile games</p>
+<header>
+  <button class="lang" type="button" id="lang"><span lang="tr">English</span><span lang="en">Türkçe</span></button>
+  <h1 aria-label="DGNGames"><span class="e d">D</span><span class="e g">G</span>N<span class="e g">G</span>ames</h1>
+  <p class="tag"><span lang="tr">Küçük, komik, tuzaklı mobil oyunlar</span> <span lang="en">Small, funny, tricky mobile games</span></p>
+  <div class="shelf" data-floor></div>
+</header>
 
-<div class="game">
-  <img src="pixelparade/logo.png" alt="">
+<main>
+<article class="game pp" data-floor>
+  <img class="logo" src="pixelparade/logo.png" width="112" alt="">
   <div>
     <h2><a href="pixelparade/">Pixel Parade</a></h2>
-    <p>Boncuk bulmaca / Bead puzzle</p>
-    <p><a href="https://play.google.com/store/apps/details?id=com.byosmandogan.pixelparade&amp;referrer=utm_source%3Ddgngames-site%26utm_medium%3Dhome"><img class="badge" src="google-play.png" alt="Google Play'den indir / Get it on Google Play"></a></p>
-    <p><a href="pixelparade/privacy/">Gizlilik Politikası / Privacy Policy</a></p>
+    <p><span lang="tr">Boncuk bulmaca: atıcıları gönder, resmi tamamla!</span> <span lang="en">Bead puzzle: send the shooters, finish the picture!</span></p>
+    <p><a href="https://play.google.com/store/apps/details?id=com.byosmandogan.pixelparade&amp;referrer=utm_source%3Ddgngames-site%26utm_medium%3Dhome"><img class="google" src="google-play.png" width="160" alt="Google Play'den indir / Get it on Google Play"></a></p>
+    <p class="small"><a href="pixelparade/privacy/"><span lang="tr">Gizlilik Politikası</span> <span lang="en">Privacy Policy</span></a></p>
   </div>
-</div>
+</article>
 
-<div class="game">
-  <img class="icon" src="games/off-the-margin.png" alt="">
+<article class="game otm" data-floor>
+  <img class="icon" src="games/off-the-margin.png" width="96" height="96" alt="">
   <div>
     <h2><a href="https://apps.apple.com/app/id6850833275">Off the Margin</a></h2>
-    <p>Biri sayfanı karalıyor: kendi çizgini çiz, kaç!<br>Someone scribbles on your level: draw your own line!</p>
-    <p><a href="https://apps.apple.com/app/id6850833275"><img class="apple" src="app-store.svg" alt="App Store'dan indir / Download on the App Store"></a></p>
-    <p><a href="https://byosmandogan.github.io/off-the-margin-prototype/privacy/">Gizlilik Politikası / Privacy Policy</a></p>
+    <p><span lang="tr">Biri sayfanı karalıyor: kendi çizgini çiz, kaç!</span> <span lang="en">Someone scribbles on your level: draw your own line!</span></p>
+    <p><a href="https://apps.apple.com/app/id6850833275"><img class="apple" src="app-store.svg" width="141" height="47" alt="App Store'dan indir / Download on the App Store"></a></p>
+    <p class="small"><a href="https://byosmandogan.github.io/off-the-margin-prototype/privacy/"><span lang="tr">Gizlilik Politikası</span> <span lang="en">Privacy Policy</span></a></p>
   </div>
-</div>
+</article>
 
-<div class="game">
-  <img class="icon" src="games/not-that-button.png" alt="">
+<article class="game ntb" data-floor>
+  <img class="icon" src="games/not-that-button.png" width="96" height="96" alt="">
   <div>
     <h2><a href="https://apps.apple.com/app/id6851068305">Not That Button</a></h2>
-    <p>Her dokunuş bir tuzak: yalan söyleyen bir telefonda platform oyunu.<br>Every tap is a trap: a platformer inside a phone that lies to you.</p>
-    <p><a href="https://apps.apple.com/app/id6851068305"><img class="apple" src="app-store.svg" alt="App Store'dan indir / Download on the App Store"></a></p>
-    <p><a href="https://byosmandogan.github.io/notthatbutton/privacy/">Gizlilik Politikası / Privacy Policy</a></p>
+    <p><span lang="tr">Her dokunuş bir tuzak: yalan söyleyen bir telefonda platform oyunu.</span> <span lang="en">Every tap is a trap: a platformer inside a phone that lies to you.</span></p>
+    <p><a href="https://apps.apple.com/app/id6851068305"><img class="apple" src="app-store.svg" width="141" height="47" alt="App Store'dan indir / Download on the App Store"></a></p>
+    <p class="small"><a href="https://byosmandogan.github.io/notthatbutton/privacy/"><span lang="tr">Gizlilik Politikası</span> <span lang="en">Privacy Policy</span></a></p>
   </div>
-</div>
+</article>
 
-<div class="game">
-  <img class="icon" src="games/dont-turn-around.png" alt="">
+<article class="game dta" data-floor>
+  <img class="icon" src="games/dont-turn-around.png" width="96" height="96" alt="">
   <div>
     <h2>Don't Turn Around: Puf's Night</h2>
-    <p>Baktığın şey donar, sırtını döndüğün şey canlanır.<br>What you look at freezes. What you turn your back on comes alive.</p>
-    <p><span class="soon">Yakında / Coming soon</span></p>
-    <p><a href="https://byosmandogan.github.io/dontturnaround/privacy/">Gizlilik Politikası / Privacy Policy</a></p>
+    <p><span lang="tr">Baktığın şey donar, sırtını döndüğün şey canlanır.</span> <span lang="en">What you look at freezes. What you turn your back on comes alive.</span></p>
+    <p><span class="soon"><span lang="tr">Yakında</span> <span lang="en">Coming soon</span></span></p>
+    <p class="small"><a href="https://byosmandogan.github.io/dontturnaround/privacy/"><span lang="tr">Gizlilik Politikası</span> <span lang="en">Privacy Policy</span></a></p>
   </div>
-</div>
-
-<p class="muted" style="margin-top:32px">İletişim / Contact: <a href="mailto:dgngamestr@gmail.com">dgngamestr@gmail.com</a></p>
+</article>
 </main>
+
+<footer data-floor>
+  <button class="dont" type="button" id="dont"><span lang="tr">Basma!</span> <span lang="en">Don't press!</span></button>
+  <p><span lang="tr">İletişim: </span><span lang="en">Contact: </span><a href="mailto:dgngamestr@gmail.com">dgngamestr@gmail.com</a></p>
+  <p class="small">© 2026 DGNGames</p>
+</footer>
+
+<div id="stage" aria-hidden="true"></div>
+<script src="home.js" defer></script>
 </body>
 </html>
