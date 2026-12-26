@@ -288,10 +288,10 @@
     measure();
     if (floors.length < 6) return;
     lead = make("beads", bead(COLORS[0]), 30, 0, .55, 54);
-    puf = make("puf", PUF, 58, 1, .62, 54);
-    creep = make("creep", CREEP, 92, 1, .2, 82);
-    dot = make("dot", DOT, 68, 3, .4, 62);
-    blot = make("blot", BLOT, 48, 2, .6, 50);
+    puf = make("puf", PUF, 58, 3, .62, 54);
+    creep = make("creep", CREEP, 92, 3, .2, 82);
+    dot = make("dot", DOT, 68, 2, .4, 62);
+    blot = make("blot", BLOT, 48, 1, .6, 50);
     cast = [lead, puf, creep, dot, blot];
     for (var i = 1; i < 6; i++) { var b = make("beads", bead(COLORS[i]), 30, 0, .5, 54); b.x = lead.x - i * 30; tail.push(b); }
     cast.forEach(function (a, i) { a.until = rnd(3, 6); a.met = 4;
