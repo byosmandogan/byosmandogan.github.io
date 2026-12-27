@@ -29,7 +29,6 @@ h1 { margin: 26px 0 0; font-weight: 900; font-size: clamp(44px, 12.4vw, 100px); 
 .game h2 a { text-decoration: none; } .game h2 a:hover { text-decoration: underline; }
 .game p { margin: 8px 0 0; }
 .small { font-size: 15px; opacity: .85; }
-.soon { display: inline-block; padding: 5px 16px; border-radius: 14px; background: #ffd84d; color: var(--ink); border: 3px solid var(--ink); }
 
 /* night behind you, day in front of you */
 .dta { border: 5px solid var(--ink); border-radius: 28px; box-shadow: 0 8px 0 var(--ink); color: #14352c; background: linear-gradient(90deg, #2b1145 0 142px, var(--ink) 142px 147px, #c9f4e2 147px); overflow: hidden; padding-left: 20px; gap: 50px; }
